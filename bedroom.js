@@ -105,11 +105,12 @@ defineRule({
   }
 })
 
-defineThreshold({
-  name: "bedroom_thresholds",
-  title: "Пороги автоматизации в спальне",
-  points: [
-    createDioxideThreshold("wb-msw-v4_36/CO2", "breezer_bedroom/Fan speed"),
-    createHeaterThreshold("jls30h_14/Temperature","wb-mao4_204/Channel 1 Dimming Level")
-  ]
+defineRoomClimate({
+  name: "bedroom_climate",
+  title: "Климат в спальне",
+  roomTemperature: "wb-msw-v4_36/Temperature",
+  outdoorTemperature: "jls30h_14/Temperature",
+  co2: "wb-msw-v4_36/CO2",
+  breezer: "breezer_bedroom",
+  valve: "wb-mao4_204/Channel 1"
 })
