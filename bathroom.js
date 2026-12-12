@@ -91,7 +91,7 @@ defineThreshold({
       invalidTitle: "Ошибка датчика: вентиляция выключена",
       thresholds: [
         {
-          high: 50,
+          high: 65,
           title: "Вентиляция выключена",
           then: function(){
             dev["wb-mr6cu_101/K6"] = false

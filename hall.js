@@ -155,3 +155,30 @@ defineRule({
     }
   }
 })
+
+var oldMode = null;
+
+defineTimer({
+  name: "hall_light_timer",
+  title: "Таймер света в коридоре",
+  timeout: 60000,
+  active: function(state){
+    if(!state && oldMode != null){
+      dev["hall_light/mode"] = oldMode
+      oldMode = null
+    }
+  }
+})
+
+defineRule({
+  whenChanged: ["aqara_a100/door_open"],
+  then: function(newValue, devName, cellName) {
+    if(newValue){
+      oldMode = dev["hall_light/mode"]
+      dev["hall_light_timer/cancel"] = true
+      dev["hall_light/mode"] = 2
+    }else{
+      dev["hall_light_timer/activate"] = true
+    }
+  }
+});

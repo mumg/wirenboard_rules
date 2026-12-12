@@ -113,3 +113,27 @@ defineRule({
     }
   }
 })
+
+defineRule("name", {
+  whenChanged: "kitchen_dimmer/action",
+  then: function(newValue, devName, cellName) {
+    log.info(newValue)
+    if(newValue == "double"){
+      dev["kitchen_water_heater/enabled"] = !dev["kitchen_water_heater/enabled"]
+    }
+    if (newValue != "processed" ) dev["kitchen_dimmer/action"] = "processed"
+  }
+})
+
+defineWaterHeater({
+    name: "kitchen_water_heater",
+    title: "Водонагреватель на кухне",
+    moveTimeout: 15000,
+    safetyControl: "safety/enabled",
+    mainOutput: "wb-mwac-v2_57/Output K2",
+    safetyOutput: "wb-mwac-v2_57/Output K2",
+    attachOutput: "wb-mr6cu_171/K2",
+    detachOutput: "wb-mr6cu_171/K3",
+    heatingElementOutput: "wb-mr6cu_171/K1"
+})
+

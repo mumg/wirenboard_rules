@@ -112,5 +112,5 @@ defineRoomClimate({
   outdoorTemperature: "jls30h_14/Temperature",
   co2: "wb-msw-v4_36/CO2",
   breezer: "breezer_bedroom",
-  valve: "wb-mao4_204/Channel 1"
+  valve: "wb-mao4_204/Channel 3"
 })

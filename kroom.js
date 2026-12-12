@@ -76,7 +76,7 @@ defineThreshold({
   title: "Пороги автоматизации у Кристины",
   points: [
     createDioxideThreshold("wb-msw-v4_75/CO2", "breezer_kristina/Fan speed"),
-    createHeaterThreshold("jls30h_14/Temperature","wb-mao4_204/Channel 3 Dimming Level")
+    createHeaterThreshold("jls30h_14/Temperature","wb-mao4_204/Channel 1 Dimming Level")
   ]
 })
 
