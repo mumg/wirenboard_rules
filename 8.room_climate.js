@@ -8,20 +8,34 @@ function defineRoomClimate(cfg) {
   var outletSensor = cfg.breezer + "/Outlet air temperature"
   var valveSwitch = cfg.valve + " Switch"
   var valveLevel = cfg.valve + " Dimming Level"
+  var outputs = [
+    { name: "Fan speed", title: "Скорость бризера", path: fan },
+    { name: "Supply heater", title: "Нагрев приточного воздуха", path: heater },
+    { name: "Supply target temperature", title: "Уставка температуры притока", path: supplyTarget, suffix: " °C" },
+    { name: "Valve switch", title: "Выход клапана отопления", path: valveSwitch },
+    { name: "Valve opening", title: "Заданное открытие клапана отопления", path: valveLevel, suffix: " %" }
+  ]
+  var unavailable = "Нет данных"
 
-  defineVirtualDevice(cfg.name, {
-    title: cfg.title,
-    cells: {
-      "Target temperature": {
-        title: "Целевая температура комнаты", type: "range",
-        units: "deg C", min: 16, max: 28, value: 22
-      },
-      "Status": {
-        title: "Состояние", type: "text", readonly: true,
-        value: "Ожидание данных", forceDefault: true
-      }
+  var cells = {
+    "Target temperature": {
+      title: "Целевая температура комнаты", type: "range",
+      units: "deg C", min: 16, max: 28, value: 22
+    },
+    "Status": {
+      title: "Состояние", type: "text", readonly: true,
+      value: "Ожидание данных", forceDefault: true
     }
+  }
+  var outputChanges = []
+  outputs.forEach(function (output) {
+    cells[output.name] = {
+      title: output.title, type: "text", readonly: true,
+      value: unavailable, forceDefault: true
+    }
+    outputChanges.push(output.path, output.path + "#error")
   })
+  defineVirtualDevice(cfg.name, { title: cfg.title, cells: cells })
 
   var integral = 0
   var previousTime = null
@@ -48,6 +62,22 @@ function defineRoomClimate(cfg) {
     if (actual !== null && actual !== undefined && actual !== value) {
       dev[path] = value
     }
+  }
+
+  function refreshOutputs() {
+    outputs.forEach(function (output) {
+      var value = dev[output.path]
+      var text = unavailable
+      if (!dev[output.path + "#error"]) {
+        if (typeof value === "boolean") {
+          text = value ? "Вкл." : "Выкл."
+        } else if ((typeof value === "number" && isFinite(value)) ||
+                   (typeof value === "string" && value.trim() !== "")) {
+          text = String(value) + (output.suffix || "")
+        }
+      }
+      command(cfg.name + "/" + output.name, text)
+    })
   }
 
   function ventilation(co2, outside, now) {
@@ -145,10 +175,12 @@ function defineRoomClimate(cfg) {
     if (outlet === null) missing.push("температура на выходе")
     if (co2 === null) missing.push("CO₂")
     command(status, missing.length ? "Проверьте данные: " + missing.join(", ") : "Авто")
+    refreshOutputs()
   }
 
   setInterval(update, 30000)
   defineRule({ whenChanged: target, then: update })
+  defineRule({ whenChanged: outputChanges, then: refreshOutputs })
 }
 
 global.__proto__.defineRoomClimate = defineRoomClimate

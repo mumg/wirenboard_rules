@@ -71,13 +71,14 @@ defineRule({
 })
 
 
-defineThreshold({
-  name: "kristina_thresholds",
-  title: "Пороги автоматизации у Кристины",
-  points: [
-    createDioxideThreshold("wb-msw-v4_75/CO2", "breezer_kristina/Fan speed"),
-    createHeaterThreshold("jls30h_14/Temperature","wb-mao4_204/Channel 1 Dimming Level")
-  ]
+defineRoomClimate({
+  name: "kroom_climate",
+  title: "Климат в комнате K",
+  roomTemperature: "wb-msw-v4_75/Temperature",
+  outdoorTemperature: "jls30h_14/Temperature",
+  co2: "wb-msw-v4_75/CO2",
+  breezer: "breezer_kristina",
+  valve: "wb-mao4_204/Channel 1"
 })
 
 defineVirtualDevice("kristina_tv", {

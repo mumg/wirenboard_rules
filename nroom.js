@@ -99,13 +99,14 @@ defineRule({
 })
 
 
-defineThreshold({
-  name: "nikita_thresholds",
-  title: "Пороги автоматизации у Никиты",
-  points: [
-    createDioxideThreshold("wb-msw-v4_80/CO2", "breezer_nikita/Fan speed"),
-    createHeaterThreshold("jls30h_14/Temperature","wb-mao4_204/Channel 2 Dimming Level")
-  ]
+defineRoomClimate({
+  name: "nroom_climate",
+  title: "Климат в комнате N",
+  roomTemperature: "wb-msw-v4_80/Temperature",
+  outdoorTemperature: "jls30h_14/Temperature",
+  co2: "wb-msw-v4_80/CO2",
+  breezer: "breezer_nikita",
+  valve: "wb-mao4_204/Channel 2"
 })
 
 defineVirtualDevice("nikita_tv", {
